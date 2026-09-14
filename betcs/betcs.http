@@ -1,0 +1,6 @@
+@betcs_HostAddress = http://localhost:5199
+
+GET {{betcs_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
