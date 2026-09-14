@@ -17,7 +17,7 @@ namespace betcs.Controllers
             _context = context;
         }
 
-        [HttpGet]
+        [HttpGet("GetUsers")]
         public async Task<ActionResult<List<UserDto>>> GetUsers()
         {
             var users = await _context.Users
@@ -39,14 +39,14 @@ namespace betcs.Controllers
             return Ok(users);
         }
 
-        [HttpPost]
+        [HttpPost("CreateUser")]
         public async Task<IActionResult> CreateUser(CreateUserDto dto)
         {
             var user = new User
             {
                 Username = dto.Username,
                 Email = dto.Email,
-                PasswordHash = dto.Password,
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
                 FirstName = dto.FirstName,
                 MiddleName = dto.MiddleName,
                 LastName = dto.LastName,
