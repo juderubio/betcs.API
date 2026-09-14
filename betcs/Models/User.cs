@@ -18,13 +18,16 @@ namespace betcs.Models
         public string? MiddleName { get; set; }
 
         public string LastName { get; set; } = string.Empty;
+        public string? Phone { get; set; }
+        public int RoleId { get; set; }
 
-        public string Role { get; set; } = string.Empty;
+        public Role Role { get; set; } = null!;
 
         public DateTime DateModified { get; set; } = DateTime.UtcNow;
 
         public int? ModifiedBy { get; set; }
 
         public bool IsActive { get; set; } = true;
+
     }
 }
