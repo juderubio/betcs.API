@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace betcs.Controllers
 {
@@ -24,6 +25,7 @@ namespace betcs.Controllers
             _configuration = configuration;
         }
 
+        [EnableRateLimiting("LoginPolicy")]
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
@@ -96,7 +98,7 @@ namespace betcs.Controllers
                     user.Username,
                     user.FirstName,
                     user.LastName,
-                    user.Role
+                    Role = user.Role.RoleName
                 }
             });
         }
